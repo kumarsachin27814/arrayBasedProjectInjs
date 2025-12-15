@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: linear-gradient(135deg, #1e293b, #0f172a);
+        color: #e5e7eb;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px;
+       
+    }
+
+    .container {
+        width: 100%;
+        max-width: 700px;
+        background: #020617;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #38bdf8;
+    }
+
+    #d1 {
+        width: 100%;
+        height: 160px;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        outline: none;
+        resize: none;
+        background: #020617;
+        color: #e5e7eb;
+        transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    #d1:focus {
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+    }
+
+    h3 {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: #a5f3fc;
+    }
+
+    #res {
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 15px;
+        font-size: 14px;
+        line-height: 1.7;
+        white-space: pre-line;
+        width: 50%;
+    }
+    
+
+
+
+</style>
+
+</head>
+<body>
+    <h2> Text utilities Project Based on Array</h2>
+    <textarea id="d1">
+        
+    </textarea> 
+    <h3>Result:</h3>
+    <div id="res" class="Result"></div>
+
+    <script>
+        const textinput = document.getElementById("d1")
+        textinput.addEventListener("input" , analyzetext) 
+        function analyzetext(){
+            const text = textinput.value
+            //console.log(text)
+            const v2 = text.match(/[a-zA-Z]/g) || [] // regular expresion
+            // no of character
+            const noOfChar = v2.length
+            // no of samll character
+           const v3 = text.match(/[a-z]/g) || []
+            const noOfSmall = v3.length
+            //no of Capital character
+           const v4 = text.match(/[A-Z]/g) || []
+           const noOfCapital = v4.length
+
+           // vowel  count
+           const v5 = text.match(/[aeiouAEIOU]/g) || []
+           const noOfVoweL = v5.length
+
+           //no of Digit character
+           const v6 = text.match(/[0-9]/g) || []
+           const Digit = v6.length
+
+           // no of space
+           const v7 = text.match(/ /g) || []
+           const noOfSpace = v7.length;
+
+           // no of Spcial Symbol
+           const v8 = text.match(/[^a-zA-Z0-9\s]/g) || []
+           const noOfSpecial = v8.length;
+
+           const v9 = text.match(/[\n]/g) || []
+           const lines = v9.length;
+            
+           const v10 = text.trim().split(/\s+/) || []
+           const words = v10.length;
+
+
+            document.getElementById("res").innerText=`
+            Total No of Letter = ${noOfChar}
+            Total No Of Small = ${noOfSmall}
+            Total No Of Capital = ${noOfCapital}
+            Total No of VoweL = ${noOfVoweL}
+            Total No of Digit = ${Digit}
+            Total No of Space  = ${noOfSpace-12}
+            Total No of noOfSpecialWords  = ${noOfSpecial}
+            Total No of Lines = ${lines}
+            Total No of Words = ${words}
+            `
+        }
+
+    </script>
+    <!--  
+      Regural expresions-->
+</body>
+</html>
